@@ -3,7 +3,7 @@ plugins {
     id 'com.cleanroommc.cleanroomgradle'
 }
 group = 'com.wintercogs.appliedpneumatics'
-version = '1.0.9-cleanroom.4'
+version = '1.0.9-cleanroom.5'
 base.archivesName = 'AE2S-AppliedPneumatics'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)

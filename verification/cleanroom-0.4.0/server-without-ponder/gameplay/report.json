@@ -2,7 +2,7 @@
   "result": "PASS",
   "cleanroom": "0.4.0",
   "java": "25.0.5",
-  "ae2s": "1.1.0+a47dfe029",
+  "ae2s": "1.2.6",
   "pneumaticcraft": "1.12.2-0.11.15-398",
   "ponder": false,
   "phase": 8,
@@ -27,15 +27,15 @@
   "buffer": "{Size:18,Items:[]}",
   "drones": [
     {
-      "id": 13213,
       "dead": false,
       "x": 1.2,
       "y": 81.0,
-      "z": 4.2
+      "z": 4.2,
+      "id": 13213
     }
   ],
   "fixture": {
-    "ticks": 1975,
+    "ticks": 1775,
     "ready_nodes": 14,
     "power_block": "ae2:creative_energy_cell",
     "controller_block": "ae2:controller",
@@ -43,6 +43,6 @@
     "power_ready": true,
     "power_active": true,
     "power_is_current_tile": true,
-    "phase_ticks": 493
+    "phase_ticks": 518
   }
 }

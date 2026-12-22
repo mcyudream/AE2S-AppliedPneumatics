@@ -9,7 +9,7 @@
     "result": "PASS",
     "cleanroom": "0.4.0",
     "java": "25.0.5",
-    "ae2s": "1.1.0+a47dfe029",
+    "ae2s": "1.2.6",
     "pneumaticcraft": "1.12.2-0.11.15-398",
     "ponder": false,
     "phase": 8,
@@ -51,22 +51,22 @@
     ],
     "pressure": {
       "active": true,
-      "target": 3.1,
-      "actual": 3.1
+      "target": 2.0,
+      "actual": 2.0
     },
     "station": "{sky:1b,kind:\"amadron\",queued:0,active:1b}",
     "buffer": "{Size:18,Items:[]}",
     "drones": [
       {
-        "id": 128544,
+        "id": 88733,
         "z": 4.5,
-        "y": 29.53000000000004,
+        "y": 79.32999999999971,
         "x": 0.5,
         "dead": false
       }
     ],
     "fixture": {
-      "phase_ticks": 400,
+      "phase_ticks": 484,
       "power_is_current_tile": true,
       "power_active": true,
       "power_ready": true,
@@ -74,7 +74,7 @@
       "controller_block": "ae2:controller",
       "power_block": "ae2:creative_energy_cell",
       "ready_nodes": 14,
-      "ticks": 1575
+      "ticks": 1659
     }
   },
   "result": "FUNCTIONAL_PASS"

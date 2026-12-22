@@ -1,11 +1,11 @@
 # 正式 Cleanroom 0.4.0 验收
 
-最终安装包：`AE2S-AppliedPneumatics-1.0.9-cleanroom.4.jar`
+最终安装包：`AE2S-AppliedPneumatics-1.0.9-cleanroom.5.jar`
 
-SHA-256：`82b6e90d4901e5d37be035fef79dc4c5f6167a6b8287139d1add95a49ea49f43`
+SHA-256：`dcf88c7636bfd74bc2b4d36d7435a04e63a058a4ca916bb088fd7e77582013b4`
 
 全部场景运行官方 **Cleanroom 0.4.0 正式版（不带 -alpha）**，Java 25.0.5、
-固定 AE2S `1.1.0+a47dfe029` 和 PNC `1.12.2-0.11.15-398`。
+固定 AE2S `1.2.6` 和 PNC `1.12.2-0.11.15-398`。
 安装器 SHA-256、实际加载的 Mod/运行库哈希保存在各场景的 `runtime.json`；未使用 userdev 启动。
 
 | 场景 | 功能检查数 | 结果 |
@@ -29,7 +29,7 @@ PNC 原版充气站对超过 2³¹ mL 元件的持续充气、无线电池升级
 空白样板编码、提交后真实送货、终端高度切换和样板槽持久化、便携终端三行上限。
 有 Ponder 时还检查 33 个物品关联、全部三个完整时间线、结构无缺失、双语叙述与场景播放。
 空气网络的 26 个关联复用同一个 storyboard，实际诊断无本模组重复场景 ID。
-本次有 Ponder 的组合运行 `ponder-legacy-1.6.2.jar`，未安装 CraftTweaker；
+本次有 Ponder 的组合运行 `ponder-legacy-1.4.0.jar`，已安装 CraftTweaker；
 `dependency-lock.json` 的 Ponder 1.4.0 仍为历史编译依赖，运行安装包以 `runtime.json` 为准。
 截图均检查 OpenGL 错误，并人工查看布局。
 

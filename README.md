@@ -22,23 +22,21 @@
 
 ## 安装
 
-从 [Releases](https://github.com/mcyudream/AE2S-AppliedPneumatics/releases) 下载
-`AE2S-AppliedPneumatics-1.0.9-cleanroom.4.jar`，客户端与服务器均放入 `mods`。
+使用 `AE2S-AppliedPneumatics-1.0.9-cleanroom.5.jar` 替换旧包，客户端与服务器均放入 `mods`。
 
 | 依赖 | 验证版本 |
 | --- | --- |
 | Minecraft | 1.12.2 |
 | Cleanroom | **0.4.0 正式版**，不带 `-alpha` |
 | Java | **25** |
-| AE2S / Supergiant | `1.1.0+a47dfe029`，Mod ID 为 `ae2` |
+| AE2S / Supergiant | **1.2.6**，Mod ID 为 `ae2` |
 | 气动工艺：重制版 | `1.12.2-0.11.15-398`，[下载](https://www.curseforge.com/minecraft/mc-mods/pneumaticcraft-repressurized/files/2978408) |
-| Ponder（可选） | 1.6.2，用于游戏内分步演示 |
+| Ponder Legacy（可选） | 用于游戏内分步演示；四组合基线用 1.4.0 + CraftTweaker 4.1.20.698 |
 
 AE2S 为本项目的目标实现；原版 AE2 与 AE2UEL 未纳入支持范围。
-Ponder 独立安装，不安装也能使用全部核心玩法；Ponder 1.6.2 无需 CraftTweaker。
+Ponder 独立安装，不安装也能使用全部核心玩法。
 精确依赖来源与哈希见 [dependency-lock.json](dependency-lock.json)。
-固定 AE2S 编译包、运行包及对应源码另存于 [构建依赖快照](https://github.com/mcyudream/AE2S-AppliedPneumatics/releases/tag/build-dependencies)，
-避免上游滚动更新 dev 附件后无法复现；清单见 [build-dependencies.json](build-dependencies.json)。
+AE2S 编译包、安装包和对应源码均来自固定的上游 1.2.6 发布，见 [build-dependencies.json](build-dependencies.json)。
 
 ## 使用方法
 
@@ -77,6 +75,9 @@ Shift 可十倍调整。网络需要同时提供空气与 AE 能量。
 安装 Ponder 后，可以观看空气网络、温控和亚马龙自动化三个中英文分步演示。
 
 ## 界面与版本适配
+
+`1.0.9-cleanroom.5` 针对 **AE2S / Supergiant 1.2.6** 重新编译和验收。不改变已有气动机器、资源类型、
+注册名和渲染路径；旧版 AE2S 对应的 `.4` 安装包不要与本版混装。[更新说明](docs/releases/1.0.9-cleanroom.5.md)
 
 界面沿用上游原版贴图、布局、控件位置和交互；样式文件仅替换资源命名空间。
 [查看实机截图](verification/cleanroom-0.4.0/client-without-ponder/gameplay/screenshots/wireless-cart-pattern-zh_cn.png)。

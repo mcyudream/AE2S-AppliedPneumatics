@@ -9,9 +9,9 @@ import net.minecraftforge.fml.common.event.*;
 import net.minecraftforge.common.config.Configuration;
 
 @Mod(modid=AppliedPneumatics.MODID,name="AE2S Applied Pneumatics",version=AppliedPneumatics.VERSION,
-    acceptedMinecraftVersions="[1.12.2]",dependencies="required-after:cleanroom@[0.4.0,);required-after:ae2@[1.1.0,1.2.0);required-after:pneumaticcraft@[1.12.2-0.11.15,);after:ponder-legacy")
+    acceptedMinecraftVersions="[1.12.2]",dependencies="required-after:cleanroom@[0.4.0,);required-after:ae2@[1.2.6];required-after:pneumaticcraft@[1.12.2-0.11.15,);after:ponder-legacy")
 public final class AppliedPneumatics {
-    public static final String MODID="ae2s-appliedpneumatics",VERSION="1.0.9-cleanroom.4";
+    public static final String MODID="ae2s-appliedpneumatics",VERSION="1.0.9-cleanroom.5";
     /** Render paths remain readable across the rename; content identities use MODID. */
     public static final String PREVIOUS_RESOURCE_NAMESPACE="appliedpneumatics";
     @Mod.Instance(MODID) public static AppliedPneumatics INSTANCE;

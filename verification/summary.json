@@ -1,20 +1,20 @@
 {
   "cleanroom": "0.4.0",
-  "artifact_sha256": "82b6e90d4901e5d37be035fef79dc4c5f6167a6b8287139d1add95a49ea49f43",
+  "artifact_sha256": "dcf88c7636bfd74bc2b4d36d7435a04e63a058a4ca916bb088fd7e77582013b4",
   "scenarios": {
-    "server-without-ponder": {
+    "server-with-ponder": {
       "result": "FUNCTIONAL_PASS",
       "checks": 10
-    },
-    "client-with-ponder": {
-      "result": "FUNCTIONAL_PASS",
-      "checks": 40
     },
     "client-without-ponder": {
       "result": "FUNCTIONAL_PASS",
       "checks": 34
     },
-    "server-with-ponder": {
+    "client-with-ponder": {
+      "result": "FUNCTIONAL_PASS",
+      "checks": 40
+    },
+    "server-without-ponder": {
       "result": "FUNCTIONAL_PASS",
       "checks": 10
     }

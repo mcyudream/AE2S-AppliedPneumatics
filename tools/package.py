@@ -19,6 +19,8 @@ def digest(path):
 
 def main():
     artifact = ROOT / 'build/libs' / (NAME + '.jar')
+    lock = json.loads((ROOT / 'dependency-lock.json').read_text())
+    ae2s = lock['ae2s']
     summary = json.loads((ROOT / 'verification/summary.json').read_text())
     assert summary['cleanroom'] == '0.4.0'
     assert summary['artifact_sha256'] == digest(artifact), 'Accepted artifact differs from build'
@@ -32,6 +34,8 @@ def main():
         result = json.loads((evidence / 'result.json').read_text())
         assert runtime['cleanroom'] == '0.4.0' and not runtime['userdev'], variant
         assert runtime['jars'][artifact.name] == digest(artifact), variant
+        assert runtime['jars'].get(ae2s['runtime']['file']) == ae2s['runtime']['sha256'], variant
+        assert result['gameplay_report']['ae2s'] == ae2s['version'], variant
         assert result['gameplay_report']['result'] == 'PASS', variant
         if '-with-ponder' in variant:
             ponder_runtime.update(name for name in runtime['jars'] if name.startswith('ponder-legacy-'))
@@ -47,7 +51,7 @@ def main():
 SHA-256：`{digest(artifact)}`
 
 全部场景运行官方 **Cleanroom 0.4.0 正式版（不带 -alpha）**，Java 25.0.5、
-固定 AE2S `1.1.0+a47dfe029` 和 PNC `1.12.2-0.11.15-398`。
+固定 AE2S `{ae2s['version']}` 和 PNC `{lock['pneumaticcraft']['version']}`。
 安装器 SHA-256、实际加载的 Mod/运行库哈希保存在各场景的 `runtime.json`；未使用 userdev 启动。
 
 | 场景 | 功能检查数 | 结果 |

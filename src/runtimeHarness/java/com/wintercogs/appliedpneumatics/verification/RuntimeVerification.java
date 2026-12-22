@@ -74,6 +74,7 @@ public final class RuntimeVerification {
     private boolean done;
     private net.minecraftforge.common.ForgeChunkManager.Ticket fixtureTicket;
     public final List<String> checks=new ArrayList<>();
+    private Map<String,Object> serverDiagnostics=Map.of();
     private record IHeatExchangerLogicHolder(me.desht.pneumaticcraft.api.heat.IHeatExchangerLogic logic){}
     @Mod.EventHandler public void init(FMLInitializationEvent event)throws Exception{
         INSTANCE=this;MinecraftForge.EVENT_BUS.register(this);
@@ -88,21 +89,28 @@ public final class RuntimeVerification {
             var report=new LinkedHashMap<String,Object>();report.put("result",result);report.put("cleanroom",Loader.instance().getIndexedModList().get("cleanroom").getVersion());
             report.put("java",System.getProperty("java.version"));report.put("ae2s",Loader.instance().getIndexedModList().get("ae2").getVersion());report.put("pneumaticcraft",Loader.instance().getIndexedModList().get("pneumaticcraft").getVersion());
             report.put("ponder",Loader.isModLoaded("ponder-legacy"));report.put("phase",phase);report.put("checks",List.copyOf(checks));
-            if(pressure!=null)report.put("pressure",Map.of("actual",pressure.getAirHandler(null).getPressure(),"target",pressure.getExpectedPressure(),"active",pressure.getMainNode().isActive()));
-            if(station!=null){report.put("station",station.guiState().toString());report.put("buffer",station.buffer.serializeNBT().toString());}
-            if(world!=null)report.put("drones",world.loadedEntityList.stream().filter(e->e instanceof me.desht.pneumaticcraft.common.entity.living.EntityDrone).map(e->Map.of("id",e.getEntityId(),"x",e.posX,"y",e.posY,"z",e.posZ,"dead",e.isDead)).toList());
-            if(world!=null&&power!=null)report.put("fixture",Map.of(
-                "power_block",String.valueOf(world.getBlockState(BASE).getBlock().getRegistryName()),
-                "power_is_current_tile",world.getTileEntity(BASE)==power,
-                "power_ready",power.getMainNode().isReady(),
-                "power_active",power.getMainNode().isActive(),
-                "controller_block",String.valueOf(world.getBlockState(BASE.west(4)).getBlock().getRegistryName()),
-                "ready_nodes",endpoints.stream().filter(n->n.isReady()).count(),
-                "active_nodes",endpoints.stream().filter(n->n.isActive()).count(),
-                "ticks",ticks,"phase_ticks",elapsed()));
+            // Client checks share this report, but only the server thread may inspect live tiles and entities.
+            if(server!=null&&server.isCallingFromMinecraftThread())serverDiagnostics=snapshotServerDiagnostics();
+            report.putAll(serverDiagnostics);
             if(error!=null){var trace=new java.io.StringWriter();error.printStackTrace(new java.io.PrintWriter(trace));report.put("failure",trace.toString());}
             Files.createDirectories(Path.of("apneumatics-verification"));Files.writeString(Path.of("apneumatics-verification/report.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
         }catch(Exception failure){throw new RuntimeException(failure);}
+    }
+    private Map<String,Object> snapshotServerDiagnostics(){
+        var snapshot=new LinkedHashMap<String,Object>();
+        if(pressure!=null)snapshot.put("pressure",Map.of("actual",pressure.getAirHandler(null).getPressure(),"target",pressure.getExpectedPressure(),"active",pressure.getMainNode().isActive()));
+        if(station!=null){snapshot.put("station",station.guiState().toString());snapshot.put("buffer",station.buffer.serializeNBT().toString());}
+        if(world!=null)snapshot.put("drones",world.loadedEntityList.stream().filter(e->e instanceof me.desht.pneumaticcraft.common.entity.living.EntityDrone).map(e->Map.of("id",e.getEntityId(),"x",e.posX,"y",e.posY,"z",e.posZ,"dead",e.isDead)).toList());
+        if(world!=null&&power!=null)snapshot.put("fixture",Map.of(
+            "power_block",String.valueOf(world.getBlockState(BASE).getBlock().getRegistryName()),
+            "power_is_current_tile",world.getTileEntity(BASE)==power,
+            "power_ready",power.getMainNode().isReady(),
+            "power_active",power.getMainNode().isActive(),
+            "controller_block",String.valueOf(world.getBlockState(BASE.west(4)).getBlock().getRegistryName()),
+            "ready_nodes",endpoints.stream().filter(n->n.isReady()).count(),
+            "active_nodes",endpoints.stream().filter(n->n.isActive()).count(),
+            "ticks",ticks,"phase_ticks",elapsed()));
+        return snapshot;
     }
     private void next(){phase++;phaseStart=ticks;}
     private int elapsed(){return ticks-phaseStart;}
